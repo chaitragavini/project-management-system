@@ -27,8 +27,8 @@ const projectSchema = new mongoose.Schema({
   }],
   status: {
     type: String,
-    enum: ['not-started', 'in-progress', 'completed'],
-    default: 'not-started'
+    enum: ['not-started', 'in-progress', 'completed', 'pending', 'approved', 'rejected'],
+    default: 'pending'
   },
   startDate: {
     type: Date
@@ -56,6 +56,16 @@ const projectSchema = new mongoose.Schema({
   updatedAt: {
     type: Date,
     default: Date.now
+  },
+  reviewedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  },
+  reviewedAt: {
+    type: Date
+  },
+  feedback: {
+    type: String
   }
 });
 
